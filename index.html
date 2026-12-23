@@ -532,7 +532,7 @@ a:focus-visible{outline:2px solid #7CC4FF;outline-offset:3px;border-radius:6px}
 </footer>
 
 <div aria-hidden="true" class="ap-badge" style="position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; transform: translate(-500px, -500px)">
-<div style="opacity: 0; display: inline-flex; align-items: center; white-space: nowrap; padding: 12px 20px 12px 22px; border-radius: 999px; background: #7CC4FF; color: #0A0E17; box-shadow: 0 0 0 6px rgba(124, 196, 255, 0.18), 0 18px 40px rgba(0, 0, 0, 0.45); font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; transform: translate(-50%, -50%)">Hire me</div>
+<div style="opacity: 0; display: inline-flex; align-items: center; white-space: nowrap; padding: 12px 20px; border-radius: 999px; background: #7CC4FF; color: #0A0E17; box-shadow: 0 0 0 6px rgba(124, 196, 255, 0.18), 0 18px 40px rgba(0, 0, 0, 0.45); font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 500; letter-spacing: 0.04em; transform: translate(-50%, -50%)">Hello</div>
 </div>
 </div>
 </div>
@@ -540,8 +540,12 @@ a:focus-visible{outline:2px solid #7CC4FF;outline-offset:3px;border-radius:6px}
 (function () {
   var b = document.querySelector('.ap-badge'), i = b && b.firstElementChild;
   if (!b || !i) return;
+  var messages = ['Hello', 'Have a Nice Day', 'Follow Me'], last = -1;
   document.addEventListener('mousedown', function (e) {
     b.style.transform = 'translate(' + e.clientX + 'px, ' + e.clientY + 'px)';
+    var n = Math.floor(Math.random() * messages.length);
+    if (n === last) n = (n + 1 + Math.floor(Math.random() * (messages.length - 1))) % messages.length;
+    last = n; i.textContent = messages[n];
     i.classList.remove('ap-pop'); void i.offsetWidth; i.classList.add('ap-pop');
   });
 })();
